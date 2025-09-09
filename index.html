@@ -1,0 +1,70 @@
+<style>
+    /* Jump button styling */
+    #jumpButton {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        width: 80px;
+        height: 80px;
+        background: rgba(255,0,0,0.7);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: #fff;
+        font-size: 24px;
+        user-select: none;
+        z-index: 10;
+    }
+    #countdown {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 60px;
+        color: #fff;
+        text-shadow: 2px 2px 5px #000;
+        z-index: 10;
+    }
+</style>
+
+<div id="countdown"></div>
+<div id="jumpButton">Jump</div>
+
+<script>
+    let gameStarted = false;
+    const countdownEl = document.getElementById('countdown');
+    const jumpButton = document.getElementById('jumpButton');
+
+    function startCountdown(seconds) {
+        countdownEl.innerText = seconds;
+        let interval = setInterval(() => {
+            seconds--;
+            if (seconds > 0) {
+                countdownEl.innerText = seconds;
+            } else {
+                clearInterval(interval);
+                countdownEl.style.display = 'none';
+                gameStarted = true;
+                gameLoop();
+            }
+        }, 1000);
+    }
+
+    // Start countdown on page load
+    startCountdown(3);
+
+    // Jump function with double jump & vibration
+    function jump() {
+        if (!gameStarted) return; // prevent jumping before countdown
+        if (player.jumpsLeft > 0) {
+            player.vy = player.jumpPower;
+            player.jumpsLeft--;
+            if (navigator.vibrate) navigator.vibrate(50);
+        }
+    }
+
+    // Touch / mouse jump
+    jumpButton.addEventListener('touchstart', e => { e.preventDefault(); jump(); }, {passive:false});
+    jumpButton.addEventListener('mousedown', jump);
+</script>
